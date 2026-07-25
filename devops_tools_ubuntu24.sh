@@ -94,7 +94,6 @@ check_ubuntu_24() {
   source /etc/os-release
   if [[ "${ID:-}" != "ubuntu" || "${VERSION_ID:-}" != "24.04" ]]; then
     echo "This script targets Ubuntu 24.04. Found: ${PRETTY_NAME:-unknown}"
-    exit 1
   fi
 }
 
