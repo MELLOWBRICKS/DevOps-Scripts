@@ -16,6 +16,7 @@ TOOLS=(
   "kubectl"
   "prometheus"
   "grafana"
+  "argocd"
 )
 
 APT_UPDATED=0
@@ -381,6 +382,34 @@ install_grafana() {
   record_result "grafana" "Failed" "apt/deb" "All install methods failed."
 }
 
+install_argocd() {
+  local tag
+  tag="$(curl -fsSL https://api.github.com/repos/argoproj/argo-cd/releases/latest | grep -oE '"tag_name":\s*"[^"]+"' | head -n1 | cut -d'"' -f4)"
+  if [[ -z "${tag:-}" ]]; then
+    record_result "argocd" "Failed" "direct" "Could not determine latest ArgoCD version."
+    return
+  fi
+
+  local arch
+  case "$(uname -m)" in
+    x86_64) arch="amd64" ;;
+    aarch64|arm64) arch="arm64" ;;
+    *)
+      record_result "argocd" "Failed" "direct" "Unsupported architecture $(uname -m)."
+      return
+      ;;
+  esac
+
+  local bin="/tmp/argocd"
+  if curl -fsSL "https://github.com/argoproj/argo-cd/releases/download/${tag}/argocd-linux-${arch}" -o "$bin" &&
+    install -m 0755 "$bin" /usr/local/bin/argocd; then
+    record_result "argocd" "OK" "direct binary" "Installed/updated from official release."
+    return
+  fi
+
+  record_result "argocd" "Failed" "direct" "All install methods failed."
+}
+
 main() {
   need_root
   check_ubuntu_24
@@ -400,6 +429,7 @@ main() {
   install_kubectl
   install_prometheus
   install_grafana
+  install_argocd
 }
 
 main
