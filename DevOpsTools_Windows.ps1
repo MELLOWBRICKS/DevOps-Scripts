@@ -239,7 +239,8 @@ try {
         @{ Name = "Terraform"; WingetId = "HashiCorp.Terraform"; ChocoId = "terraform"; Command = "terraform" },
         @{ Name = "kubectl"; WingetId = "Kubernetes.kubectl"; ChocoId = "kubernetes-cli"; Command = "kubectl" },
         @{ Name = "VirtualBox"; WingetId = "Oracle.VirtualBox"; ChocoId = "virtualbox"; Command = "VBoxManage" },
-        @{ Name = "Docker Desktop"; WingetId = "Docker.DockerDesktop"; ChocoId = "docker-desktop"; Command = "docker" }
+        @{ Name = "Docker Desktop"; WingetId = "Docker.DockerDesktop"; ChocoId = "docker-desktop"; Command = "docker" },
+        @{ Name = "ArgoCD"; WingetId = "argoproj.argocd"; ChocoId = "argocd-cli"; Command = "argocd" }
     )
 
     foreach ($tool in $tools) {
